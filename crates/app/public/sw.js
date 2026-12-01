@@ -1,5 +1,6 @@
 /* Aletheia cross-reference explorer: offline shell + runtime cache. */
-const CACHE = "aletheia-xrefs-v9";
+const CACHE = "aletheia-arcs-v1";
+const LEGACY_PREFIX = "aletheia-xrefs-";
 const SHELL = [
   "./",
   "./about/",
@@ -26,7 +27,14 @@ self.addEventListener("activate", (event) => {
       .keys()
       .then((keys) =>
         Promise.all(
-          keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))
+          keys
+            .filter(
+              (key) =>
+                key !== CACHE &&
+                (key.startsWith("aletheia-arcs-") ||
+                  key.startsWith(LEGACY_PREFIX))
+            )
+            .map((key) => caches.delete(key))
         )
       )
       .then(() => self.clients.claim())
